@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Menu — CampusBite University Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body data-page="menu">
+  <div id="app-navbar"></div>
+
+  <main class="container py-4 pb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">Canteen Food Menu</h2>
+        <p class="text-muted small mb-0">Search items, filter by category hierarchy, check prices & availability</p>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <a href="cart.html" class="btn btn-cb-primary">
+          <i class="bi bi-bag me-1"></i>View Cart
+          <span class="badge text-bg-light text-dark ms-1 d-none" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="cb-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-center mb-3">
+        <div class="col-12 col-md-8">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="menu-search" class="form-control border-start-0" placeholder="Search burger, fries, tea, biryani..." />
+          </div>
+        </div>
+        <div class="col-12 col-md-4 d-flex justify-content-md-end">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="menu-available-only" />
+            <label class="form-check-label fw-semibold small" for="menu-available-only">
+              Show Available Items Only
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hierarchical Category Pills -->
+      <div id="menu-category-pills" class="d-flex gap-2 overflow-auto pb-1"></div>
+    </div>
+
+    <!-- Food Items Grid -->
+    <div id="menu-grid" class="row g-3 mb-5"></div>
+  </main>
+
+  <!-- Sticky Cart Quick Bar (Laptop & Mobile friendly) -->
+  <div id="sticky-cart-bar" class="cb-sticky-cart-bar d-none">
+    <div class="d-flex justify-content-between align-items-center gap-3">
+      <div>
+        <div class="small text-white-50">Pre-Order Cart</div>
+        <div class="fw-bold">
+          <span data-cart-count>0</span> items &bull; <span data-cart-total>Rs. 0</span>
+        </div>
+      </div>
+      <a href="cart.html" class="btn btn-cb-primary btn-sm px-3">
+        Proceed to Cart <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Item Reviews Modal (MongoDB food_feedback) -->
+  <div class="modal fade" id="itemReviewsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="reviewsModalTitle">Food Item Reviews</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="reviewsModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/mock_data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
