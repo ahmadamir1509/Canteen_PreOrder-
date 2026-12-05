@@ -1,0 +1,222 @@
+[
+  {
+    "_id": "FB101",
+    "user_id": 12,
+    "order_id": 101,
+    "food_item": "Chicken Burger",
+    "rating": 5,
+    "comment": "Fresh and delicious food. Ready right on time for pickup!",
+    "tags": ["fresh", "good-quality", "on-time"],
+    "created_at": "2026-12-01T13:05:00"
+  },
+  {
+    "_id": "FB102",
+    "user_id": 13,
+    "order_id": 102,
+    "food_item": "Chicken Biryani",
+    "rating": 5,
+    "comment": "Generous portion and authentic flavor. Worth the price.",
+    "tags": ["value-for-money", "hot", "filling"],
+    "created_at": "2026-12-02T14:00:00"
+  },
+  {
+    "_id": "FB103",
+    "user_id": 12,
+    "order_id": 101,
+    "food_item": "Masala Tea",
+    "rating": 4,
+    "comment": "Warm and refreshing between classes.",
+    "tags": ["warm", "quick-pickup"],
+    "created_at": "2026-12-01T13:10:00"
+  },
+  {
+    "_id": "FB104",
+    "user_id": 13,
+    "order_id": 102,
+    "food_item": "Fresh Mint Margarita",
+    "rating": 4,
+    "comment": "Very chilled and refreshing on a warm afternoon.",
+    "tags": ["refreshing", "chilled"],
+    "created_at": "2026-12-02T14:05:00"
+  },
+  {
+    "_id": "FB105",
+    "user_id": 12,
+    "order_id": 103,
+    "food_item": "Crispy Fries",
+    "rating": 5,
+    "comment": "Golden, crispy, and well seasoned.",
+    "tags": ["crispy", "hot", "snack"],
+    "created_at": "2026-12-03T11:20:00"
+  },
+  {
+    "_id": "FB106",
+    "user_id": 13,
+    "order_id": 104,
+    "food_item": "Club Sandwich",
+    "rating": 4,
+    "comment": "Toasted nicely with fresh vegetables and chicken.",
+    "tags": ["fresh", "filling"],
+    "created_at": "2026-12-03T12:45:00"
+  },
+  {
+    "_id": "FB107",
+    "user_id": 13,
+    "order_id": 104,
+    "food_item": "Cappuccino Coffee",
+    "rating": 5,
+    "comment": "Rich espresso taste and nice foam.",
+    "tags": ["hot", "good-quality"],
+    "created_at": "2026-12-03T12:50:00"
+  },
+  {
+    "_id": "FB108",
+    "user_id": 12,
+    "order_id": 101,
+    "food_item": "Chicken Samosa (2 pcs)",
+    "rating": 4,
+    "comment": "Crunchy crust and tasty spiced filling.",
+    "tags": ["crunchy", "spicy", "budget-friendly"],
+    "created_at": "2026-12-03T15:10:00"
+  },
+  {
+    "_id": "FB109",
+    "user_id": 14,
+    "order_id": 105,
+    "food_item": "Zinger Crunch Burger",
+    "rating": 5,
+    "comment": "Very crispy chicken fillet with great garlic mayo.",
+    "tags": ["crispy", "spicy", "popular"],
+    "created_at": "2026-12-04T12:15:00"
+  },
+  {
+    "_id": "FB110",
+    "user_id": 15,
+    "order_id": 106,
+    "food_item": "Chicken Burger",
+    "rating": 4,
+    "comment": "Soft bun and juicy chicken patty.",
+    "tags": ["fresh", "tasty"],
+    "created_at": "2026-12-04T12:30:00"
+  },
+  {
+    "_id": "FB111",
+    "user_id": 14,
+    "order_id": 105,
+    "food_item": "Crispy Fries",
+    "rating": 4,
+    "comment": "Good quantity for Rs. 150.",
+    "tags": ["value-for-money", "crispy"],
+    "created_at": "2026-12-04T12:40:00"
+  },
+  {
+    "_id": "FB112",
+    "user_id": 16,
+    "order_id": 107,
+    "food_item": "Chicken Biryani",
+    "rating": 5,
+    "comment": "Best lunch option on campus, served piping hot.",
+    "tags": ["hot", "lunch", "best-seller"],
+    "created_at": "2026-12-04T13:15:00"
+  },
+  {
+    "_id": "FB113",
+    "user_id": 15,
+    "order_id": 106,
+    "food_item": "Masala Tea",
+    "rating": 5,
+    "comment": "Perfect cardamom aroma and balanced sweetness.",
+    "tags": ["warm", "refreshing"],
+    "created_at": "2026-12-04T13:25:00"
+  },
+  {
+    "_id": "FB114",
+    "user_id": 16,
+    "order_id": 107,
+    "food_item": "Fresh Mint Margarita",
+    "rating": 5,
+    "comment": "Great mint flavor, not too sweet.",
+    "tags": ["chilled", "fresh"],
+    "created_at": "2026-12-04T13:35:00"
+  },
+  {
+    "_id": "FB115",
+    "user_id": 17,
+    "order_id": 108,
+    "food_item": "Pasta Alfredo",
+    "rating": 4,
+    "comment": "Creamy sauce and tender chicken strips.",
+    "tags": ["creamy", "filling"],
+    "created_at": "2026-12-04T14:10:00"
+  },
+  {
+    "_id": "FB116",
+    "user_id": 17,
+    "order_id": 108,
+    "food_item": "Cappuccino Coffee",
+    "rating": 4,
+    "comment": "Nice morning pick-me-up before lab.",
+    "tags": ["warm", "quick-pickup"],
+    "created_at": "2026-12-04T14:20:00"
+  },
+  {
+    "_id": "FB117",
+    "user_id": 12,
+    "order_id": 109,
+    "food_item": "Club Sandwich",
+    "rating": 5,
+    "comment": "Packed cleanly for self-pickup and stayed warm.",
+    "tags": ["clean-packaging", "on-time"],
+    "created_at": "2026-12-04T15:00:00"
+  },
+  {
+    "_id": "FB118",
+    "user_id": 13,
+    "order_id": 110,
+    "food_item": "Zinger Crunch Burger",
+    "rating": 4,
+    "comment": "Crunchy and spicy, could use slightly more sauce.",
+    "tags": ["crunchy", "spicy"],
+    "created_at": "2026-12-04T15:25:00"
+  },
+  {
+    "_id": "FB119",
+    "user_id": 14,
+    "order_id": 111,
+    "food_item": "Chicken Samosa (2 pcs)",
+    "rating": 5,
+    "comment": "Quick evening snack, fresh out of the fryer.",
+    "tags": ["fresh", "crispy", "budget-friendly"],
+    "created_at": "2026-12-04T16:10:00"
+  },
+  {
+    "_id": "FB120",
+    "user_id": 15,
+    "order_id": 112,
+    "food_item": "Chicken Burger",
+    "rating": 5,
+    "comment": "Pre-order skipped the 1 PM rush completely!",
+    "tags": ["on-time", "good-quality"],
+    "created_at": "2026-12-05T10:15:00"
+  },
+  {
+    "_id": "FB121",
+    "user_id": 16,
+    "order_id": 113,
+    "food_item": "Masala Tea",
+    "rating": 4,
+    "comment": "Consistent taste every day.",
+    "tags": ["warm", "budget-friendly"],
+    "created_at": "2026-12-05T11:05:00"
+  },
+  {
+    "_id": "FB122",
+    "user_id": 17,
+    "order_id": 114,
+    "food_item": "Chicken Biryani",
+    "rating": 5,
+    "comment": "Great aroma and tender chicken pieces.",
+    "tags": ["hot", "value-for-money"],
+    "created_at": "2026-12-05T12:20:00"
+  }
+]

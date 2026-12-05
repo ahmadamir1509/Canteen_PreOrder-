@@ -285,13 +285,25 @@
     if (!mount) return;
     mount.innerHTML = `
       <footer class="cb-footer py-4 mt-5">
-        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-          <div>
-            <strong>University Canteen Pre-Order Management System</strong>
-            <span class="ms-2 badge text-bg-light border">IT433 DBAM Project</span>
-          </div>
-          <div class="small text-muted">
-            Oracle Database + MongoDB Feedback + Flask REST API Architecture
+        <div class="container">
+          <div class="row align-items-center gy-3">
+            <div class="col-md-5 text-center text-md-start">
+              <div class="fw-bold text-dark">
+                <i class="bi bi-cup-hot-fill text-warning me-1"></i>CampusBite University Canteen
+              </div>
+              <div class="small text-muted">Fresh campus meals &bull; Pre-order online &bull; Self-pickup at counter</div>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="d-inline-flex gap-3 small fw-semibold">
+                <a href="index.html" class="text-decoration-none text-muted">Home</a>
+                <a href="menu.html" class="text-decoration-none text-muted">Menu</a>
+                <a href="cart.html" class="text-decoration-none text-muted">Cart</a>
+                <a href="orders.html" class="text-decoration-none text-muted">Orders</a>
+              </div>
+            </div>
+            <div class="col-md-3 text-center text-md-end small text-muted">
+              &copy; ${new Date().getFullYear()} CampusBite
+            </div>
           </div>
         </div>
       </footer>
@@ -652,7 +664,7 @@
       const titleEl = document.getElementById('reviewsModalTitle');
       const bodyEl = document.getElementById('reviewsModalBody');
       titleEl.textContent = `Reviews for ${itemName}`;
-      bodyEl.innerHTML = '<div class="text-center py-3 text-muted">Loading reviews from MongoDB...</div>';
+      bodyEl.innerHTML = '<div class="text-center py-3 text-muted">Loading customer reviews...</div>';
 
       const modal = new global.bootstrap.Modal(document.getElementById('itemReviewsModal'));
       modal.show();
@@ -953,7 +965,7 @@
           opening_time: document.getElementById('setting-opening-time').value.trim(),
           closing_time: document.getElementById('setting-closing-time').value.trim()
         });
-        showToast('APP_SETTINGS updated.');
+        showToast('Canteen settings updated.');
       } catch (err) {
         showToast(err.message, 'danger');
       }
@@ -1360,7 +1372,7 @@
             <span class="status-badge status-${order.order_status}">${order.order_status}</span>
           </div>
 
-          <h6 class="fw-bold mb-2">Ordered Food Items (ORDER_DETAILS)</h6>
+          <h6 class="fw-bold mb-2">Ordered Food Items</h6>
           <div class="table-responsive mb-4">
             <table class="table table-sm table-cb">
               <thead>
@@ -1393,7 +1405,7 @@
             </table>
           </div>
 
-          <h6 class="fw-bold mb-2">Status Timeline (ORDER_STATUS_HISTORY)</h6>
+          <h6 class="fw-bold mb-2">Status Timeline</h6>
           <div class="list-group list-group-flush border rounded-3">
             ${(status_history || [])
               .map(
@@ -1493,7 +1505,7 @@
             comment: document.getElementById('fb-comment').value.trim(),
             tags
           });
-          showToast('Thank you! Feedback saved to MongoDB.');
+          showToast('Thank you! Your feedback has been submitted.');
           fbForm.reset();
           updateStarPicker(5);
           await loadOrdersAndFeedback();
