@@ -1,0 +1,92 @@
+
+-- FUNCTION 1: CALCULATE ORDER TOTAL
+
+
+CREATE OR REPLACE FUNCTION FN_CALCULATE_ORDER_TOTAL (
+    p_order_id IN NUMBER
+)
+RETURN NUMBER
+IS
+    v_total NUMBER(10,2);
+
+BEGIN
+    SELECT NVL(SUM(line_total), 0)
+    INTO v_total
+    FROM ORDER_DETAILS
+    WHERE order_id = p_order_id;
+
+    RETURN v_total;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(
+            -20001,
+            'Error calculating order total: ' || SQLERRM
+        );
+
+END FN_CALCULATE_ORDER_TOTAL;
+/
+
+-- FUNCTION 2: CHECK FOOD ITEM AVAILABILITY
+
+
+CREATE OR REPLACE FUNCTION FN_IS_ITEM_AVAILABLE (
+    p_item_id IN NUMBER
+)
+RETURN VARCHAR2
+IS
+    v_availability VARCHAR2(1);
+
+BEGIN
+    SELECT is_available
+    INTO v_availability
+    FROM FOOD_ITEMS
+    WHERE item_id = p_item_id;
+
+    RETURN v_availability;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(
+            -20002,
+            'Food item does not exist.'
+        );
+
+    WHEN OTHERS THEN
+        RAISE_APPLICATION_ERROR(
+            -20003,
+            'Error checking food item availability: ' || SQLERRM
+        );
+
+END FN_IS_ITEM_AVAILABLE;
+/
+
+
+-- VERIFY FUNCTIONS
+
+
+SELECT
+    OBJECT_NAME,
+    STATUS
+FROM USER_OBJECTS
+WHERE OBJECT_TYPE = 'FUNCTION'
+AND OBJECT_NAME IN (
+    'FN_CALCULATE_ORDER_TOTAL',
+    'FN_IS_ITEM_AVAILABLE'
+)
+ORDER BY OBJECT_NAME;
+
+
+
+SELECT FN_CALCULATE_ORDER_TOTAL(105) AS ORDER_TOTAL
+FROM DUAL;
+
+
+
+SELECT FN_IS_ITEM_AVAILABLE(1) AS AVAILABILITY
+FROM DUAL;
+
+
+
+SELECT FN_IS_ITEM_AVAILABLE(7) AS AVAILABILITY
+FROM DUAL;
