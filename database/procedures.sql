@@ -217,22 +217,7 @@ BEGIN
         SYSTIMESTAMP
     );
 
-    -- Insert audit record
-    INSERT INTO AUDIT_LOG (
-        order_id,
-        user_id,
-        action,
-        client_request_id,
-        action_time
-    )
-    VALUES (
-        p_order_id,
-        p_user_id,
-        'ORDER_CREATED',
-        p_client_request_id,
-        SYSTIMESTAMP
-    );
-
+   
 EXCEPTION
     WHEN DUP_VAL_ON_INDEX THEN
         ROLLBACK TO order_start;
@@ -302,19 +287,29 @@ BEGIN
 
     -- Validate status transition
     IF NOT (
-        (v_old_status = 'PENDING' AND p_new_status = 'ACCEPTED')
-        OR
-        (v_old_status = 'ACCEPTED' AND p_new_status = 'PREPARING')
-        OR
-        (v_old_status = 'PREPARING' AND p_new_status = 'READY')
-        OR
-        (v_old_status = 'READY' AND p_new_status = 'COMPLETED')
-    ) THEN
-        RAISE_APPLICATION_ERROR(
-            -20021,
-            'Invalid order status transition.'
-        );
-    END IF;
+    (v_current_status = 'PENDING'
+        AND p_new_status IN ('ACCEPTED', 'CANCELLED'))
+
+    OR
+
+    (v_current_status = 'ACCEPTED'
+        AND p_new_status IN ('PREPARING', 'CANCELLED'))
+
+    OR
+
+    (v_current_status = 'PREPARING'
+        AND p_new_status IN ('READY', 'CANCELLED'))
+
+    OR
+
+    (v_current_status = 'READY'
+        AND p_new_status = 'COMPLETED')
+) THEN
+    RAISE_APPLICATION_ERROR(
+        -20023,
+        'Invalid order status transition.'
+    );
+END IF;
 
     -- Update order status
     UPDATE ORDERS
@@ -363,3 +358,27 @@ AND OBJECT_NAME IN (
     'SP_UPDATE_ORDER_STATUS'
 )
 ORDER BY OBJECT_NAME;
+
+
+
+
+--verification
+
+SELECT
+    OBJECT_NAME,
+    STATUS
+FROM USER_OBJECTS
+WHERE OBJECT_TYPE = 'PROCEDURE'
+AND OBJECT_NAME IN (
+    'SP_PLACE_ORDER',
+    'SP_UPDATE_ORDER_STATUS'
+);
+
+--checking audit records
+SELECT
+    ORDER_ID,
+    USER_ID,
+    ACTION,
+    CLIENT_REQUEST_ID
+FROM AUDIT_LOG
+ORDER BY AUDIT_ID DESC;
