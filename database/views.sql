@@ -89,13 +89,69 @@ SELECT *
 FROM VW_ORDER_STATUS_REPORT
 ORDER BY order_id, changed_at;
     
---Verify all three views
+--View 4: Available Menu (Part 9 Requirement)
+CREATE OR REPLACE VIEW VW_AVAILABLE_MENU AS
+SELECT
+    f.item_id,
+    f.item_name,
+    c.category_name,
+    f.description,
+    f.price,
+    f.emoji
+FROM FOOD_ITEMS f
+JOIN FOOD_CATEGORIES c
+    ON f.category_id = c.category_id
+WHERE f.is_available = 'Y';
+
+--View 5: Order Details with Student and Food Info (Part 9 Requirement)
+CREATE OR REPLACE VIEW VW_ORDER_DETAILS AS
+SELECT
+    o.order_id,
+    o.user_id,
+    u.full_name AS student_name,
+    o.order_status,
+    o.pickup_time,
+    o.created_at,
+    d.order_detail_id,
+    d.item_id,
+    f.item_name,
+    d.quantity,
+    d.unit_price,
+    d.line_total,
+    o.total_amount
+FROM ORDERS o
+JOIN APP_USERS u
+    ON o.user_id = u.user_id
+JOIN ORDER_DETAILS d
+    ON o.order_id = d.order_id
+JOIN FOOD_ITEMS f
+    ON d.item_id = f.item_id;
+
+--View 6: Daily Sales Summary (Part 9 Requirement)
+CREATE OR REPLACE VIEW VW_DAILY_SALES AS
+SELECT
+    TRUNC(created_at) AS order_date,
+    COUNT(*) AS total_orders,
+    SUM(total_amount) AS daily_sales
+FROM ORDERS
+WHERE order_status <> 'CANCELLED'
+GROUP BY TRUNC(created_at);
+
+--test
+SELECT *
+FROM VW_DAILY_SALES
+ORDER BY order_date;
+
+--Verify all views
 SELECT
     VIEW_NAME
 FROM USER_VIEWS
 WHERE VIEW_NAME IN (
     'VW_MENU_CATALOG',
     'VW_ORDER_SUMMARY',
-    'VW_ORDER_STATUS_REPORT'
+    'VW_ORDER_STATUS_REPORT',
+    'VW_AVAILABLE_MENU',
+    'VW_ORDER_DETAILS',
+    'VW_DAILY_SALES'
 )
 ORDER BY VIEW_NAME;

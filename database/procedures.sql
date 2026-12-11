@@ -287,29 +287,23 @@ BEGIN
 
     -- Validate status transition
     IF NOT (
-    (v_current_status = 'PENDING'
-        AND p_new_status IN ('ACCEPTED', 'CANCELLED'))
-
-    OR
-
-    (v_current_status = 'ACCEPTED'
-        AND p_new_status IN ('PREPARING', 'CANCELLED'))
-
-    OR
-
-    (v_current_status = 'PREPARING'
-        AND p_new_status IN ('READY', 'CANCELLED'))
-
-    OR
-
-    (v_current_status = 'READY'
-        AND p_new_status = 'COMPLETED')
-) THEN
-    RAISE_APPLICATION_ERROR(
-        -20023,
-        'Invalid order status transition.'
-    );
-END IF;
+        (v_old_status = 'PENDING'
+            AND p_new_status IN ('ACCEPTED', 'CANCELLED'))
+        OR
+        (v_old_status = 'ACCEPTED'
+            AND p_new_status IN ('PREPARING', 'CANCELLED'))
+        OR
+        (v_old_status = 'PREPARING'
+            AND p_new_status IN ('READY', 'CANCELLED'))
+        OR
+        (v_old_status = 'READY'
+            AND p_new_status = 'COMPLETED')
+    ) THEN
+        RAISE_APPLICATION_ERROR(
+            -20023,
+            'Invalid order status transition.'
+        );
+    END IF;
 
     -- Update order status
     UPDATE ORDERS

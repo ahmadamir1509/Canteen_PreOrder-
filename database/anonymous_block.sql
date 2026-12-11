@@ -4,7 +4,7 @@
 SET SERVEROUTPUT ON;
 
 DECLARE
-    v_order_id NUMBER := 105;
+    v_order_id NUMBER := 101;
     v_total NUMBER(10,2);
     v_availability VARCHAR2(1);
 
