@@ -45,6 +45,69 @@
     return 'req-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10);
   }
 
+  const FOOD_IMAGE_MAP = {
+    'chicken burger': 'images/chicken-burger.jpg',
+    'zinger crunch burger': 'images/zinger-burger.jpg',
+    'zinger burger': 'images/zinger-burger.jpg',
+    'club sandwich': 'images/club-sandwich.jpg',
+    'crispy fries': 'images/crispy-fries.jpg',
+    'french fries': 'images/crispy-fries.jpg',
+    'chicken samosa (2 pcs)': 'images/chicken-samosa.jpg',
+    'chicken samosa': 'images/chicken-samosa.jpg',
+    'chicken biryani': 'images/chicken-biryani.jpg',
+    'pasta alfredo': 'images/pasta-alfredo.jpg',
+    'masala tea': 'images/masala-tea.jpg',
+    'tea': 'images/masala-tea.jpg',
+    'cappuccino coffee': 'images/cappuccino.jpg',
+    'coffee': 'images/cappuccino.jpg',
+    'fresh mint margarita': 'images/mint-margarita.jpg'
+  };
+
+  const IMAGE_KEY_MAP = {
+    'chicken-burger': 'images/chicken-burger.jpg',
+    'zinger-burger': 'images/zinger-burger.jpg',
+    'club-sandwich': 'images/club-sandwich.jpg',
+    'crispy-fries': 'images/crispy-fries.jpg',
+    'chicken-samosa': 'images/chicken-samosa.jpg',
+    'chicken-biryani': 'images/chicken-biryani.jpg',
+    'pasta-alfredo': 'images/pasta-alfredo.jpg',
+    'masala-tea': 'images/masala-tea.jpg',
+    'cappuccino': 'images/cappuccino.jpg',
+    'mint-margarita': 'images/mint-margarita.jpg'
+  };
+
+  function getFoodImageUrl(item) {
+    if (!item) return 'images/chicken-burger.jpg';
+    if (item.image_url) return item.image_url;
+    const key = String(item.emoji || '').trim().toLowerCase();
+    if (IMAGE_KEY_MAP[key]) return IMAGE_KEY_MAP[key];
+
+    const name = String(item.item_name || '').trim().toLowerCase();
+    if (FOOD_IMAGE_MAP[name]) return FOOD_IMAGE_MAP[name];
+
+    if (name.includes('zinger')) return 'images/zinger-burger.jpg';
+    if (name.includes('burger')) return 'images/chicken-burger.jpg';
+    if (name.includes('sandwich')) return 'images/club-sandwich.jpg';
+    if (name.includes('fries')) return 'images/crispy-fries.jpg';
+    if (name.includes('samosa')) return 'images/chicken-samosa.jpg';
+    if (name.includes('biryani') || name.includes('rice')) return 'images/chicken-biryani.jpg';
+    if (name.includes('pasta')) return 'images/pasta-alfredo.jpg';
+    if (name.includes('tea') || name.includes('chai')) return 'images/masala-tea.jpg';
+    if (name.includes('coffee') || name.includes('cappuccino') || name.includes('latte')) return 'images/cappuccino.jpg';
+    if (name.includes('margarita') || name.includes('mint') || name.includes('drink') || name.includes('juice')) {
+      return 'images/mint-margarita.jpg';
+    }
+
+    const cat = String(item.category_name || '').toLowerCase();
+    if (cat.includes('sandwich')) return 'images/club-sandwich.jpg';
+    if (cat.includes('snack')) return 'images/crispy-fries.jpg';
+    if (cat.includes('meal')) return 'images/chicken-biryani.jpg';
+    if (cat.includes('hot')) return 'images/masala-tea.jpg';
+    if (cat.includes('cold') || cat.includes('drink')) return 'images/mint-margarita.jpg';
+
+    return 'images/chicken-burger.jpg';
+  }
+
   function renderStars(rating) {
     const r = Math.round(Number(rating || 0));
     let html = '';
@@ -133,7 +196,7 @@
         item_name: item.item_name,
         category_name: item.category_name,
         price: Number(item.price),
-        emoji: item.emoji || '🍽️',
+        image_url: getFoodImageUrl(item),
         quantity: Number(qty)
       });
     }
@@ -181,8 +244,6 @@
     const session = global.CanteenAPI.getSession();
     const user = session ? session.user : null;
     const isAdmin = user && user.role === 'ADMIN';
-    const isStudent = user && user.role === 'STUDENT';
-    const mode = global.CanteenAPI.getMode();
 
     const navLinks = [
       { id: 'home', href: 'index.html', label: 'Home', icon: 'bi-house-door', show: true },
@@ -240,12 +301,6 @@
           <div class="collapse navbar-collapse" id="cbNavMenu">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">${linksHtml}</ul>
             <div class="d-flex align-items-center gap-3 flex-wrap pt-2 pt-lg-0">
-              <button id="btn-toggle-api-mode" class="btn btn-sm ${
-                mode === 'live' ? 'btn-success' : 'btn-outline-secondary text-light border-secondary'
-              }" title="Switch between Frontend Demo Mode and Live Flask API">
-                <i class="bi ${mode === 'live' ? 'bi-hdd-network-fill' : 'bi-laptop'} me-1"></i>
-                ${mode === 'live' ? 'API: Flask Live' : 'API: Demo Mode'}
-              </button>
               ${authSection}
             </div>
           </div>
@@ -259,21 +314,6 @@
         await global.CanteenAPI.logout();
         showToast('Logged out successfully.');
         setTimeout(() => (window.location.href = 'login.html'), 350);
-      });
-    }
-
-    const modeBtn = document.getElementById('btn-toggle-api-mode');
-    if (modeBtn) {
-      modeBtn.addEventListener('click', () => {
-        const nextMode = global.CanteenAPI.getMode() === 'live' ? 'demo' : 'live';
-        global.CanteenAPI.setMode(nextMode);
-        showToast(
-          nextMode === 'live'
-            ? `Switched to Flask Live API (${global.CanteenAPI.config.BASE_URL})`
-            : 'Switched to Frontend Demo Mode (local seed store)',
-          'info'
-        );
-        setTimeout(() => window.location.reload(), 450);
       });
     }
 
@@ -402,8 +442,10 @@
             <div class="col-12 col-sm-6 col-lg-3">
               <div class="cb-card cb-card-hover cb-food-card">
                 <div class="cb-food-visual">
-                  <span class="cb-food-emoji">${escapeHtml(item.emoji || '🍽️')}</span>
-                  <span class="badge text-bg-light border">${escapeHtml(item.category_name)}</span>
+                  <img src="${escapeHtml(getFoodImageUrl(item))}" alt="${escapeHtml(item.item_name)}" class="cb-food-img" loading="lazy" />
+                  <div class="cb-food-overlay">
+                    <span class="badge text-bg-light border shadow-sm">${escapeHtml(item.category_name)}</span>
+                  </div>
                 </div>
                 <div class="p-3 d-flex flex-column flex-grow-1">
                   <h6 class="fw-bold mb-1">${escapeHtml(item.item_name)}</h6>
@@ -431,13 +473,16 @@
   function initLoginPage() {
     const form = document.getElementById('login-form');
     const errorBox = document.getElementById('login-error');
+    const togglePwBtn = document.getElementById('toggle-login-password');
+    const pwInput = document.getElementById('login-password');
 
-    document.querySelectorAll('[data-demo-fill]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('login-email').value = btn.dataset.email;
-        document.getElementById('login-password').value = btn.dataset.password;
+    if (togglePwBtn && pwInput) {
+      togglePwBtn.addEventListener('click', () => {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        togglePwBtn.innerHTML = `<i class="bi ${isHidden ? 'bi-eye-slash' : 'bi-eye'}"></i>`;
       });
-    });
+    }
 
     if (!form) return;
     form.addEventListener('submit', async (e) => {
@@ -593,12 +638,12 @@
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="cb-card cb-card-hover cb-food-card ${isAvail ? '' : 'cb-food-unavailable'}">
               <div class="cb-food-visual">
-                <span class="cb-food-emoji">${escapeHtml(item.emoji || '🍽️')}</span>
-                <div class="text-end">
-                  <span class="badge ${isAvail ? 'text-bg-success' : 'text-bg-secondary'} mb-1 d-inline-block">
+                <img src="${escapeHtml(getFoodImageUrl(item))}" alt="${escapeHtml(item.item_name)}" class="cb-food-img" loading="lazy" />
+                <div class="cb-food-overlay">
+                  <span class="badge text-bg-light border shadow-sm">${escapeHtml(item.category_name)}</span>
+                  <span class="badge ${isAvail ? 'text-bg-success' : 'text-bg-secondary'} shadow-sm">
                     ${isAvail ? 'Available' : 'Unavailable'}
                   </span>
-                  <div class="small text-muted fw-semibold">${escapeHtml(item.category_name)}</div>
                 </div>
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
@@ -761,8 +806,8 @@
         <tr>
           <td class="fw-semibold text-muted">#${i.item_id}</td>
           <td>
-            <div class="d-flex align-items-center gap-2">
-              <span class="fs-4">${escapeHtml(i.emoji || '🍽️')}</span>
+            <div class="d-flex align-items-center gap-3">
+              <img src="${escapeHtml(getFoodImageUrl(i))}" alt="${escapeHtml(i.item_name)}" class="cb-food-thumb" />
               <div>
                 <div class="fw-bold">${escapeHtml(i.item_name)}</div>
                 <div class="small text-muted">${escapeHtml(i.description || '')}</div>
@@ -817,7 +862,9 @@
           document.getElementById('item-price').value = item.price;
           document.getElementById('item-available').value = item.is_available;
           document.getElementById('item-description').value = item.description || '';
-          document.getElementById('item-emoji').value = item.emoji || '🍽️';
+          const photoSelect = document.getElementById('item-emoji');
+          const keyVal = String(item.emoji || '').trim().toLowerCase();
+          photoSelect.value = IMAGE_KEY_MAP[keyVal] ? keyVal : '';
           itemModal.show();
         });
       });
@@ -897,7 +944,7 @@
       document.getElementById('item-modal-title').textContent = 'Add New Food Item';
       document.getElementById('item-form').reset();
       document.getElementById('item-edit-id').value = '';
-      document.getElementById('item-emoji').value = '🍽️';
+      document.getElementById('item-emoji').value = '';
       itemModal.show();
     });
 
@@ -917,7 +964,7 @@
         price: Number(document.getElementById('item-price').value),
         is_available: document.getElementById('item-available').value,
         description: document.getElementById('item-description').value.trim(),
-        emoji: document.getElementById('item-emoji').value.trim() || '🍽️'
+        emoji: document.getElementById('item-emoji').value.trim() || 'auto'
       };
       try {
         if (id) {
@@ -1039,7 +1086,7 @@
           <div class="cb-card p-3 mb-3">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
               <div class="d-flex align-items-center gap-3">
-                <span class="fs-2">${escapeHtml(item.emoji || '🍽️')}</span>
+                <img src="${escapeHtml(getFoodImageUrl(item))}" alt="${escapeHtml(item.item_name)}" class="cb-food-thumb" />
                 <div>
                   <h6 class="fw-bold mb-0">${escapeHtml(item.item_name)}</h6>
                   <div class="small text-muted">${escapeHtml(item.category_name || '')} &bull; Unit Price: ${formatRs(
